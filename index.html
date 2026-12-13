@@ -1,1 +1,741 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F8FC">
+
+<title>HASAN TRANSLATOR AI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#F7F8FC;
+  --white:#FFFFFF;
+  --blue:#2457C5;
+  --blue-dark:#173F99;
+  --gold:#C69D52;
+  --text:#17243B;
+  --muted:#748096;
+  --border:#E4E8F0;
+  --light-blue:#EEF3FF;
+  --green:#16844B;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,"Noto Sans Bengali",sans-serif;
+  min-height:100vh;
+}
+
+button,select,textarea { font:inherit; }
+button { cursor:pointer; }
+
+.app {
+  max-width:720px;
+  margin:auto;
+  padding:16px;
+}
+
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:9px 0 23px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.logo {
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  color:white;
+  background:linear-gradient(135deg,#3975DC,#1745A0);
+  font-size:29px;
+  font-weight:800;
+  box-shadow:0 5px 18px #2457C530;
+}
+
+.brand h1 {
+  font-size:17px;
+  letter-spacing:1px;
+  font-weight:800;
+}
+
+.brand p {
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1.5px;
+  margin-top:5px;
+}
+
+.free {
+  background:#EAF8F0;
+  border:1px solid #B8E2CB;
+  color:var(--green);
+  padding:7px 11px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:700;
+}
+
+.hero { padding:26px 4px 28px; }
+
+.hero-tag {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+
+.hero h2 {
+  font-size:clamp(29px,7vw,39px);
+  line-height:1.2;
+  font-weight:800;
+}
+
+.hero h2 span { color:var(--blue); }
+
+.hero p {
+  color:var(--muted);
+  line-height:1.8;
+  margin-top:13px;
+  font-size:13px;
+  max-width:440px;
+}
+
+.section { margin-top:24px; }
+
+.section-title {
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.section-subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:-9px;
+  margin-bottom:15px;
+}
+
+.languages {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.language {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px 13px;
+  box-shadow:0 4px 15px #17243B08;
+}
+
+.language strong {
+  font-size:20px;
+  display:block;
+  margin-bottom:6px;
+}
+
+.language small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.translator {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:21px;
+  padding:19px;
+  box-shadow:0 8px 25px #17243B0A;
+}
+
+.translator-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+
+.translator-heading h3 { font-size:18px; }
+
+.ai-tag {
+  background:var(--light-blue);
+  color:var(--blue);
+  padding:7px 10px;
+  border-radius:30px;
+  font-size:9px;
+  font-weight:700;
+}
+
+label {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:#4E5B70;
+  margin:15px 0 9px;
+}
+
+select,textarea {
+  width:100%;
+  background:#F8F9FC;
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:14px;
+  font-size:15px;
+  outline:none;
+}
+
+select:focus,textarea:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #2457C512;
+}
+
+textarea {
+  min-height:140px;
+  resize:vertical;
+  line-height:1.8;
+}
+
+.input-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:9px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.clear-btn {
+  border:0;
+  background:transparent;
+  color:var(--blue);
+  font-size:11px;
+  font-weight:600;
+}
+
+.translate-btn {
+  width:100%;
+  margin-top:18px;
+  padding:16px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(100deg,#3269D1,#1749AD);
+  color:white;
+  font-size:14px;
+  font-weight:800;
+  box-shadow:0 6px 16px #2457C530;
+}
+
+.translate-btn:disabled {
+  opacity:.65;
+  cursor:wait;
+}
+
+.hint {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:12px;
+}
+
+.results { margin-top:23px; }
+.result {
+  background:#F8F9FC;
+  border:1px solid var(--border);
+  padding:15px;
+  margin-top:11px;
+  border-radius:13px;
+}
+
+.result-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.result-header h4 {
+  color:var(--blue);
+  font-size:12px;
+}
+
+.result p {
+  font-size:15px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+  min-height:25px;
+  white-space:pre-wrap;
+}
+
+[dir="rtl"] {
+  text-align:right;
+  font-family:"Noto Naskh Arabic",serif;
+  font-size:20px;
+}
+
+.copy-btn {
+  background:var(--light-blue);
+  color:var(--blue);
+  border:1px solid #D5E1F8;
+  border-radius:8px;
+  padding:8px 12px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.status {
+  margin-top:16px;
+  font-size:12px;
+  line-height:1.7;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+
+.status.error { color:#A33B3B; }
+.status.success { color:var(--green); }
+
+.tools {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:11px;
+}
+
+.tool {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:15px 12px;
+  box-shadow:0 3px 12px #17243B06;
+}
+
+.tool-icon {
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  background:var(--light-blue);
+  border-radius:11px;
+  font-size:19px;
+  margin-bottom:12px;
+}
+
+.tool strong {
+  display:block;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.tool small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+  line-height:1.5;
+}
+
+footer {
+  text-align:center;
+  padding:32px 10px 15px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:2;
+}
+
+footer strong {
+  color:var(--blue);
+  letter-spacing:2px;
+  font-size:13px;
+}
+
+@media(max-width:360px) {
+  .brand h1 { font-size:14px; }
+  .logo { width:42px;height:42px; }
+  .app { padding:13px; }
+  .tool { padding:12px 9px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">H</div>
+    <div>
+      <h1>HASAN TRANSLATOR AI</h1>
+      <p>LANGUAGE INTELLIGENCE</p>
+    </div>
+  </div>
+  <div class="free">FREE</div>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">✦ YOUR MULTILINGUAL WORLD</div>
+  <h2>
+    Beyond Words.<br>
+    <span>Beyond Languages.</span>
+  </h2>
+  <p>
+    Translate, understand and learn.
+    Experience four languages in one beautiful platform.
+  </p>
+</section>
+
+<section class="section">
+  <h3 class="section-title">Explore Languages</h3>
+
+  <div class="languages">
+    <div class="language">
+      <strong>বাংলা 🇧🇩</strong>
+      <small>Bengali Language</small>
+    </div>
+    <div class="language">
+      <strong>English 🇬🇧</strong>
+      <small>English Language</small>
+    </div>
+    <div class="language">
+      <strong>اردو 🇵🇰</strong>
+      <small>Urdu Language</small>
+    </div>
+    <div class="language">
+      <strong>العربية 🇸🇦</strong>
+      <small>Arabic Language</small>
+    </div>
+  </div>
+</section>
+
+<section class="section translator">
+
+  <div class="translator-heading">
+    <h3>🌐 AI Translator</h3>
+    <span class="ai-tag">SMART TRANSLATE</span>
+  </div>
+
+  <label for="language">SELECT SOURCE LANGUAGE</label>
+
+  <select id="language">
+    <option value="Bengali">বাংলা</option>
+    <option value="English">English</option>
+    <option value="Urdu">اردو</option>
+    <option value="Arabic">العربية</option>
+  </select>
+
+  <label for="inputText">ENTER YOUR TEXT</label>
+
+  <textarea
+    id="inputText"
+    maxlength="5000"
+    placeholder="Write or paste your text here..."
+  ></textarea>
+
+  <div class="input-footer">
+    <span>Maximum 5000 characters</span>
+    <span id="counter">0 / 5000</span>
+    <button class="clear-btn" onclick="clearText()">Clear</button>
+  </div>
+
+  <button
+    class="translate-btn"
+    id="translateButton"
+    onclick="translateText()"
+  >
+    ✦ Translate into Three Languages →
+  </button>
+
+  <p class="hint">One input · Three translations</p>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <div class="results" id="results" hidden>
+
+    <h3 class="section-title">Translation Results</h3>
+
+    <div class="result">
+      <div class="result-header">
+        <h4>বাংলা · BENGALI</h4>
+        <button class="copy-btn" onclick="copyText('bn')">Copy</button>
+      </div>
+      <p id="bn"></p>
+    </div>
+
+    <div class="result">
+      <div class="result-header">
+        <h4>ENGLISH</h4>
+        <button class="copy-btn" onclick="copyText('en')">Copy</button>
+      </div>
+      <p id="en"></p>
+    </div>
+
+    <div class="result">
+      <div class="result-header">
+        <h4>اردو · URDU</h4>
+        <button class="copy-btn" onclick="copyText('ur')">Copy</button>
+      </div>
+      <p id="ur" dir="rtl"></p>
+    </div>
+
+    <div class="result">
+      <div class="result-header">
+        <h4>العربية · ARABIC</h4>
+        <button class="copy-btn" onclick="copyText('ar')">Copy</button>
+      </div>
+      <p id="ar" dir="rtl"></p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <h3 class="section-title">Language Learning Tools</h3>
+  <p class="section-subtitle">Learn more than just translation.</p>
+
+  <div class="tools">
+
+    <div class="tool">
+      <div class="tool-icon">📖</div>
+      <strong>Word by Word Meaning</strong>
+      <small>Understand every word separately.</small>
+    </div>
+
+    <div class="tool">
+      <div class="tool-icon">🔤</div>
+      <strong>Arabic Harakat</strong>
+      <small>Arabic vowel marks and تشكيل.</small>
+    </div>
+
+    <div class="tool">
+      <div class="tool-icon">📝</div>
+      <strong>Arabic Grammar</strong>
+      <small>صرف، نحو and sentence analysis.</small>
+    </div>
+
+    <div class="tool">
+      <div class="tool-icon">🔊</div>
+      <strong>Pronunciation</strong>
+      <small>Listen and learn languages.</small>
+    </div>
+
+    <div class="tool">
+      <div class="tool-icon">📚</div>
+      <strong>Translation History</strong>
+      <small>Access previous translations.</small>
+    </div>
+
+    <div class="tool">
+      <div class="tool-icon">⭐</div>
+      <strong>Saved Words</strong>
+      <small>Save important words and sentences.</small>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <strong>HASAN TRANSLATOR AI</strong>
+  <p>Four Languages. One World.</p>
+  <p>© 2026 All Rights Reserved</p>
+</footer>
+
+</div>
+
+<script>
+
+// API CONNECTION
+const API_URL =
+  "https://hasan-translator-api.hasantranslatorai.workers.dev";
+
+const input = document.getElementById("inputText");
+const results = document.getElementById("results");
+const statusBox = document.getElementById("status");
+const translateButton =
+  document.getElementById("translateButton");
+
+// CHARACTER COUNTER
+input.addEventListener("input", function() {
+  document.getElementById("counter").textContent =
+    input.value.length + " / 5000";
+});
+
+// STATUS MESSAGE
+function showStatus(message, type) {
+  statusBox.textContent = message;
+  statusBox.className = "status " + type;
+}
+
+// CLEAR TEXT
+function clearText() {
+  input.value = "";
+
+  document.getElementById("counter").textContent =
+    "0 / 5000";
+
+  results.hidden = true;
+  showStatus("", "");
+  input.focus();
+}
+
+// TRANSLATE
+async function translateText() {
+
+  const text = input.value.trim();
+
+  const source =
+    document.getElementById("language").value;
+
+  if (!text) {
+    showStatus("Please enter some text first!", "error");
+    input.focus();
+    return;
+  }
+
+  if (text.length > 5000) {
+    showStatus("Maximum 5000 characters allowed.", "error");
+    return;
+  }
+
+  translateButton.disabled = true;
+  translateButton.textContent = "Translating... Please wait";
+
+  results.hidden = true;
+
+  showStatus("✦ AI is translating your text...", "success");
+
+  try {
+
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        text: text,
+        source: source
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.error || "Translation failed."
+      );
+    }
+
+    const translations = data.translations;
+
+    const fields = {
+      bn: translations.bengali,
+      en: translations.english,
+      ur: translations.urdu,
+      ar: translations.arabic
+    };
+
+    for (const [id, value] of Object.entries(fields)) {
+
+      if (typeof value !== "string" || !value.trim()) {
+        throw new Error("Incomplete translation received.");
+      }
+
+      document.getElementById(id).textContent = value;
+    }
+
+    results.hidden = false;
+
+    showStatus("✓ Translation completed successfully!", "success");
+
+    results.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } catch (error) {
+
+    console.error("Translation error:", error);
+
+    showStatus(
+      "অনুবাদ করা যায়নি: " + error.message,
+      "error"
+    );
+
+  } finally {
+
+    translateButton.disabled = false;
+
+    translateButton.textContent =
+      "✦ Translate into Three Languages →";
+  }
+}
+
+// COPY TRANSLATION
+async function copyText(id) {
+
+  const text =
+    document.getElementById(id).innerText;
+
+  if (!text.trim()) {
+    showStatus("No translation available!", "error");
+    return;
+  }
+
+  try {
+
+    await navigator.clipboard.writeText(text);
+
+    showStatus("✓ Copied successfully!", "success");
+
+  } catch (error) {
+
+    const area = document.createElement("textarea");
+
+    area.value = text;
+
+    document.body.appendChild(area);
+
+    area.select();
+
+    const copied = document.execCommand("copy");
+
+    area.remove();
+
+    showStatus(
+      copied ? "✓ Copied successfully!" : "Copy failed.",
+      copied ? "success" : "error"
+    );
+  }
+}
+
+</script>
+
+</body>
+</html>
