@@ -1,741 +1,140 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F7F8FC">
-
 <title>HASAN TRANSLATOR AI</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --bg:#F7F8FC;
-  --white:#FFFFFF;
-  --blue:#2457C5;
-  --blue-dark:#173F99;
-  --gold:#C69D52;
-  --text:#17243B;
-  --muted:#748096;
-  --border:#E4E8F0;
-  --light-blue:#EEF3FF;
-  --green:#16844B;
-}
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html { scroll-behavior:smooth; }
-
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,"Noto Sans Bengali",sans-serif;
-  min-height:100vh;
-}
-
-button,select,textarea { font:inherit; }
-button { cursor:pointer; }
-
-.app {
-  max-width:720px;
-  margin:auto;
-  padding:16px;
-}
-
-.header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:9px 0 23px;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:11px;
-}
-
-.logo {
-  width:48px;
-  height:48px;
-  display:grid;
-  place-items:center;
-  border-radius:15px;
-  color:white;
-  background:linear-gradient(135deg,#3975DC,#1745A0);
-  font-size:29px;
-  font-weight:800;
-  box-shadow:0 5px 18px #2457C530;
-}
-
-.brand h1 {
-  font-size:17px;
-  letter-spacing:1px;
-  font-weight:800;
-}
-
-.brand p {
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1.5px;
-  margin-top:5px;
-}
-
-.free {
-  background:#EAF8F0;
-  border:1px solid #B8E2CB;
-  color:var(--green);
-  padding:7px 11px;
-  border-radius:30px;
-  font-size:10px;
-  font-weight:700;
-}
-
-.hero { padding:26px 4px 28px; }
-
-.hero-tag {
-  color:var(--gold);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:2px;
-  margin-bottom:15px;
-}
-
-.hero h2 {
-  font-size:clamp(29px,7vw,39px);
-  line-height:1.2;
-  font-weight:800;
-}
-
-.hero h2 span { color:var(--blue); }
-
-.hero p {
-  color:var(--muted);
-  line-height:1.8;
-  margin-top:13px;
-  font-size:13px;
-  max-width:440px;
-}
-
-.section { margin-top:24px; }
-
-.section-title {
-  font-size:18px;
-  font-weight:700;
-  margin-bottom:15px;
-}
-
-.section-subtitle {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:-9px;
-  margin-bottom:15px;
-}
-
-.languages {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-.language {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:18px 13px;
-  box-shadow:0 4px 15px #17243B08;
-}
-
-.language strong {
-  font-size:20px;
-  display:block;
-  margin-bottom:6px;
-}
-
-.language small {
-  color:var(--muted);
-  font-size:11px;
-}
-
-.translator {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:21px;
-  padding:19px;
-  box-shadow:0 8px 25px #17243B0A;
-}
-
-.translator-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:18px;
-}
-
-.translator-heading h3 { font-size:18px; }
-
-.ai-tag {
-  background:var(--light-blue);
-  color:var(--blue);
-  padding:7px 10px;
-  border-radius:30px;
-  font-size:9px;
-  font-weight:700;
-}
-
-label {
-  display:block;
-  font-size:12px;
-  font-weight:700;
-  color:#4E5B70;
-  margin:15px 0 9px;
-}
-
-select,textarea {
-  width:100%;
-  background:#F8F9FC;
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:14px;
-  font-size:15px;
-  outline:none;
-}
-
-select:focus,textarea:focus {
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px #2457C512;
-}
-
-textarea {
-  min-height:140px;
-  resize:vertical;
-  line-height:1.8;
-}
-
-.input-footer {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:9px;
-  color:var(--muted);
-  font-size:10px;
-}
-
-.clear-btn {
-  border:0;
-  background:transparent;
-  color:var(--blue);
-  font-size:11px;
-  font-weight:600;
-}
-
-.translate-btn {
-  width:100%;
-  margin-top:18px;
-  padding:16px;
-  border:0;
-  border-radius:12px;
-  background:linear-gradient(100deg,#3269D1,#1749AD);
-  color:white;
-  font-size:14px;
-  font-weight:800;
-  box-shadow:0 6px 16px #2457C530;
-}
-
-.translate-btn:disabled {
-  opacity:.65;
-  cursor:wait;
-}
-
-.hint {
-  text-align:center;
-  color:var(--muted);
-  font-size:10px;
-  margin-top:12px;
-}
-
-.results { margin-top:23px; }
-.result {
-  background:#F8F9FC;
-  border:1px solid var(--border);
-  padding:15px;
-  margin-top:11px;
-  border-radius:13px;
-}
-
-.result-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:12px;
-}
-
-.result-header h4 {
-  color:var(--blue);
-  font-size:12px;
-}
-
-.result p {
-  font-size:15px;
-  line-height:1.9;
-  overflow-wrap:anywhere;
-  min-height:25px;
-  white-space:pre-wrap;
-}
-
-[dir="rtl"] {
-  text-align:right;
-  font-family:"Noto Naskh Arabic",serif;
-  font-size:20px;
-}
-
-.copy-btn {
-  background:var(--light-blue);
-  color:var(--blue);
-  border:1px solid #D5E1F8;
-  border-radius:8px;
-  padding:8px 12px;
-  font-size:11px;
-  font-weight:700;
-}
-
-.status {
-  margin-top:16px;
-  font-size:12px;
-  line-height:1.7;
-  text-align:center;
-  overflow-wrap:anywhere;
-}
-
-.status.error { color:#A33B3B; }
-.status.success { color:var(--green); }
-
-.tools {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:11px;
-}
-
-.tool {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:15px 12px;
-  box-shadow:0 3px 12px #17243B06;
-}
-
-.tool-icon {
-  width:39px;
-  height:39px;
-  display:grid;
-  place-items:center;
-  background:var(--light-blue);
-  border-radius:11px;
-  font-size:19px;
-  margin-bottom:12px;
-}
-
-.tool strong {
-  display:block;
-  font-size:12px;
-  line-height:1.5;
-}
-
-.tool small {
-  display:block;
-  color:var(--muted);
-  font-size:10px;
-  margin-top:5px;
-  line-height:1.5;
-}
-
-footer {
-  text-align:center;
-  padding:32px 10px 15px;
-  color:var(--muted);
-  font-size:11px;
-  line-height:2;
-}
-
-footer strong {
-  color:var(--blue);
-  letter-spacing:2px;
-  font-size:13px;
-}
-
-@media(max-width:360px) {
-  .brand h1 { font-size:14px; }
-  .logo { width:42px;height:42px; }
-  .app { padding:13px; }
-  .tool { padding:12px 9px; }
-}
+:root{--bg:#F7F8FC;--white:#fff;--blue:#2457C5;--blue-dark:#173F99;--gold:#C69D52;--text:#17243B;--muted:#748096;--border:#E4E8F0;--light-blue:#EEF3FF;--green:#16844B}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Bengali",sans-serif;min-height:100vh}
+button,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:720px;margin:auto;padding:16px}
+.header{display:flex;justify-content:space-between;align-items:center;padding:9px 0 23px}.brand{display:flex;align-items:center;gap:11px}.logo{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;color:white;background:linear-gradient(135deg,#3975DC,#1745A0);font-size:29px;font-weight:800;box-shadow:0 5px 18px #2457C530}
+.brand h1{font-size:17px;letter-spacing:1px;font-weight:800}.brand p{color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:5px}.free{background:#EAF8F0;border:1px solid #B8E2CB;color:var(--green);padding:7px 11px;border-radius:30px;font-size:10px;font-weight:700}
+.hero{padding:26px 4px 28px}.hero-tag{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2px;margin-bottom:15px}.hero h2{font-size:clamp(29px,7vw,39px);line-height:1.2;font-weight:800}.hero h2 span{color:var(--blue)}.hero p{color:var(--muted);line-height:1.8;margin-top:13px;font-size:13px;max-width:440px}
+.section{margin-top:24px}.section-title{font-size:18px;font-weight:700;margin-bottom:15px}.section-subtitle{color:var(--muted);font-size:12px;margin-top:-9px;margin-bottom:15px}
+.languages,.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.language,.tool{background:white;border:1px solid var(--border);border-radius:16px;padding:18px 13px;box-shadow:0 4px 15px #17243B08}.language strong{font-size:20px;display:block;margin-bottom:6px}.language small,.tool small{color:var(--muted);font-size:11px}
+.translator{background:white;border:1px solid var(--border);border-radius:21px;padding:19px;box-shadow:0 8px 25px #17243B0A}.translator-heading,.result-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:18px}.translator-heading h3{font-size:18px}.ai-tag{background:var(--light-blue);color:var(--blue);padding:7px 10px;border-radius:30px;font-size:9px;font-weight:700}
+label{display:block;font-size:12px;font-weight:700;color:#4E5B70;margin:15px 0 9px}select,textarea{width:100%;background:#F8F9FC;color:var(--text);border:1px solid var(--border);border-radius:11px;padding:14px;font-size:15px;outline:none}select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2457C512}textarea{min-height:140px;resize:vertical;line-height:1.8}
+.input-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:9px;color:var(--muted);font-size:10px}.clear-btn{border:0;background:transparent;color:var(--blue);font-size:11px;font-weight:600}
+.translate-btn,.primary-btn{width:100%;margin-top:18px;padding:16px;border:0;border-radius:12px;background:linear-gradient(100deg,#3269D1,#1749AD);color:white;font-size:14px;font-weight:800;box-shadow:0 6px 16px #2457C530}.translate-btn:disabled,.primary-btn:disabled{opacity:.65;cursor:wait}
+.hint{text-align:center;color:var(--muted);font-size:10px;margin-top:12px}.results{margin-top:23px}.result,.panel{background:#F8F9FC;border:1px solid var(--border);padding:15px;margin-top:11px;border-radius:13px}.result-header{margin-bottom:12px}.result-header h4{color:var(--blue);font-size:12px}.result p{font-size:15px;line-height:1.9;overflow-wrap:anywhere;min-height:25px;white-space:pre-wrap}
+[dir="rtl"]{text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:20px}.action-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.small-btn,.copy-btn{background:var(--light-blue);color:var(--blue);border:1px solid #D5E1F8;border-radius:8px;padding:8px 11px;font-size:11px;font-weight:700}.small-btn.active{background:#eaf8f0;color:var(--green);border-color:#b8e2cb}
+.status{margin-top:16px;font-size:12px;line-height:1.7;text-align:center;overflow-wrap:anywhere}.status.error{color:#A33B3B}.status.success{color:var(--green)}
+.tool{padding:15px 12px}.tool-icon{width:39px;height:39px;display:grid;place-items:center;background:var(--light-blue);border-radius:11px;font-size:19px;margin-bottom:12px}.tool strong{display:block;font-size:12px;line-height:1.5}.tool small{display:block;font-size:10px;margin-top:5px;line-height:1.5}.tool button{border:0;background:transparent;text-align:left;width:100%;color:inherit}
+.panel h3{font-size:15px;margin-bottom:10px}.panel p{font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.panel .empty{color:var(--muted)}
+.list-item{padding:11px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.6}.list-item:last-child{border-bottom:0}
+footer{text-align:center;padding:32px 10px 15px;color:var(--muted);font-size:11px;line-height:2}footer strong{color:var(--blue);letter-spacing:2px;font-size:13px}
+@media(max-width:360px){.brand h1{font-size:14px}.logo{width:42px;height:42px}.app{padding:13px}.tool{padding:12px 9px}}
 </style>
 </head>
-
-<body>
-
-<div class="app">
-
-<header class="header">
-  <div class="brand">
-    <div class="logo">H</div>
-    <div>
-      <h1>HASAN TRANSLATOR AI</h1>
-      <p>LANGUAGE INTELLIGENCE</p>
-    </div>
-  </div>
-  <div class="free">FREE</div>
-</header>
-
-<section class="hero">
-  <div class="hero-tag">✦ YOUR MULTILINGUAL WORLD</div>
-  <h2>
-    Beyond Words.<br>
-    <span>Beyond Languages.</span>
-  </h2>
-  <p>
-    Translate, understand and learn.
-    Experience four languages in one beautiful platform.
-  </p>
-</section>
-
-<section class="section">
-  <h3 class="section-title">Explore Languages</h3>
-
-  <div class="languages">
-    <div class="language">
-      <strong>বাংলা 🇧🇩</strong>
-      <small>Bengali Language</small>
-    </div>
-    <div class="language">
-      <strong>English 🇬🇧</strong>
-      <small>English Language</small>
-    </div>
-    <div class="language">
-      <strong>اردو 🇵🇰</strong>
-      <small>Urdu Language</small>
-    </div>
-    <div class="language">
-      <strong>العربية 🇸🇦</strong>
-      <small>Arabic Language</small>
-    </div>
-  </div>
-</section>
-
-<section class="section translator">
-
-  <div class="translator-heading">
-    <h3>🌐 AI Translator</h3>
-    <span class="ai-tag">SMART TRANSLATE</span>
-  </div>
-
-  <label for="language">SELECT SOURCE LANGUAGE</label>
-
-  <select id="language">
-    <option value="Bengali">বাংলা</option>
-    <option value="English">English</option>
-    <option value="Urdu">اردو</option>
-    <option value="Arabic">العربية</option>
-  </select>
-
-  <label for="inputText">ENTER YOUR TEXT</label>
-
-  <textarea
-    id="inputText"
-    maxlength="5000"
-    placeholder="Write or paste your text here..."
-  ></textarea>
-
-  <div class="input-footer">
-    <span>Maximum 5000 characters</span>
-    <span id="counter">0 / 5000</span>
-    <button class="clear-btn" onclick="clearText()">Clear</button>
-  </div>
-
-  <button
-    class="translate-btn"
-    id="translateButton"
-    onclick="translateText()"
-  >
-    ✦ Translate into Three Languages →
-  </button>
-
-  <p class="hint">One input · Three translations</p>
-
-  <p id="status" class="status" role="status" aria-live="polite"></p>
-
-  <div class="results" id="results" hidden>
-
-    <h3 class="section-title">Translation Results</h3>
-
-    <div class="result">
-      <div class="result-header">
-        <h4>বাংলা · BENGALI</h4>
-        <button class="copy-btn" onclick="copyText('bn')">Copy</button>
-      </div>
-      <p id="bn"></p>
-    </div>
-
-    <div class="result">
-      <div class="result-header">
-        <h4>ENGLISH</h4>
-        <button class="copy-btn" onclick="copyText('en')">Copy</button>
-      </div>
-      <p id="en"></p>
-    </div>
-
-    <div class="result">
-      <div class="result-header">
-        <h4>اردو · URDU</h4>
-        <button class="copy-btn" onclick="copyText('ur')">Copy</button>
-      </div>
-      <p id="ur" dir="rtl"></p>
-    </div>
-
-    <div class="result">
-      <div class="result-header">
-        <h4>العربية · ARABIC</h4>
-        <button class="copy-btn" onclick="copyText('ar')">Copy</button>
-      </div>
-      <p id="ar" dir="rtl"></p>
-    </div>
-
-  </div>
-</section>
-
-<section class="section">
-  <h3 class="section-title">Language Learning Tools</h3>
-  <p class="section-subtitle">Learn more than just translation.</p>
-
-  <div class="tools">
-
-    <div class="tool">
-      <div class="tool-icon">📖</div>
-      <strong>Word by Word Meaning</strong>
-      <small>Understand every word separately.</small>
-    </div>
-
-    <div class="tool">
-      <div class="tool-icon">🔤</div>
-      <strong>Arabic Harakat</strong>
-      <small>Arabic vowel marks and تشكيل.</small>
-    </div>
-
-    <div class="tool">
-      <div class="tool-icon">📝</div>
-      <strong>Arabic Grammar</strong>
-      <small>صرف، نحو and sentence analysis.</small>
-    </div>
-
-    <div class="tool">
-      <div class="tool-icon">🔊</div>
-      <strong>Pronunciation</strong>
-      <small>Listen and learn languages.</small>
-    </div>
-
-    <div class="tool">
-      <div class="tool-icon">📚</div>
-      <strong>Translation History</strong>
-      <small>Access previous translations.</small>
-    </div>
-
-    <div class="tool">
-      <div class="tool-icon">⭐</div>
-      <strong>Saved Words</strong>
-      <small>Save important words and sentences.</small>
-    </div>
-
-  </div>
-</section>
-
-<footer>
-  <strong>HASAN TRANSLATOR AI</strong>
-  <p>Four Languages. One World.</p>
-  <p>© 2026 All Rights Reserved</p>
-</footer>
-
+<body><div class="app">
+<header class="header"><div class="brand"><div class="logo">H</div><div><h1>HASAN TRANSLATOR AI</h1><p>LANGUAGE INTELLIGENCE</p></div></div><div class="free">FREE</div></header>
+<section class="hero"><div class="hero-tag">✦ YOUR MULTILINGUAL WORLD</div><h2>Beyond Words.<br><span>Beyond Languages.</span></h2><p>Translate, understand and learn. Experience four languages in one beautiful platform.</p></section>
+<section class="section"><h3 class="section-title">Explore Languages</h3><div class="languages">
+<div class="language"><strong>বাংলা 🇧🇩</strong><small>Bengali Language</small></div><div class="language"><strong>English 🇬🇧</strong><small>English Language</small></div><div class="language"><strong>اردو 🇵🇰</strong><small>Urdu Language</small></div><div class="language"><strong>العربية 🇸🇦</strong><small>Arabic Language</small></div>
+</div></section>
+<section class="section translator"><div class="translator-heading"><h3>🌐 AI Translator</h3><span class="ai-tag">SMART TRANSLATE</span></div>
+<label for="language">SELECT SOURCE LANGUAGE</label><select id="language"><option value="Bengali">বাংলা</option><option value="English">English</option><option value="Urdu">اردو</option><option value="Arabic">العربية</option></select>
+<label for="inputText">ENTER YOUR TEXT</label><textarea id="inputText" maxlength="5000" placeholder="Write or paste your text here..."></textarea>
+<div class="input-footer"><span>Maximum 5000 characters</span><span id="counter">0 / 5000</span><button class="clear-btn" onclick="clearText()">Clear</button></div>
+<button class="translate-btn" id="translateButton" onclick="translateText()">✦ Translate into Three Languages →</button><p class="hint">One input · Three translations</p><p id="status" class="status" role="status" aria-live="polite"></p>
+<div class="results" id="results" hidden><h3 class="section-title">Translation Results</h3>
+<div id="result-bn" class="result"><div class="result-header"><h4>বাংলা · BENGALI</h4><button class="copy-btn" onclick="copyText('bn')">Copy</button></div><p id="bn"></p><div class="action-row"><button class="small-btn" onclick="speakText('bn')">🔊 Listen</button><button class="small-btn" onclick="saveTranslation('bn')">⭐ Save</button></div></div>
+<div id="result-en" class="result"><div class="result-header"><h4>ENGLISH</h4><button class="copy-btn" onclick="copyText('en')">Copy</button></div><p id="en"></p><div class="action-row"><button class="small-btn" onclick="speakText('en')">🔊 Listen</button><button class="small-btn" onclick="saveTranslation('en')">⭐ Save</button></div></div>
+<div id="result-ur" class="result"><div class="result-header"><h4>اردو · URDU</h4><button class="copy-btn" onclick="copyText('ur')">Copy</button></div><p id="ur" dir="rtl"></p><div class="action-row"><button class="small-btn" onclick="speakText('ur')">🔊 Listen</button><button class="small-btn" onclick="saveTranslation('ur')">⭐ Save</button></div></div>
+<div id="result-ar" class="result"><div class="result-header"><h4>العربية · ARABIC</h4><button class="copy-btn" onclick="copyText('ar')">Copy</button></div><p id="ar" dir="rtl"></p><div class="action-row"><button class="small-btn" onclick="speakText('ar')">🔊 Listen</button><button class="small-btn" onclick="saveTranslation('ar')">⭐ Save</button></div></div>
+</div></section>
+<section class="section"><h3 class="section-title">Language Learning Tools</h3><p class="section-subtitle">Learn more than just translation.</p><div class="tools">
+<div class="tool"><button onclick="runLearningTool('word')"><div class="tool-icon">📖</div><strong>Word by Word Meaning</strong><small>Understand every word separately.</small></button></div>
+<div class="tool"><button onclick="runLearningTool('harakat')"><div class="tool-icon">🔤</div><strong>Arabic Harakat</strong><small>Add Arabic vowel marks and tashkeel.</small></button></div>
+<div class="tool"><button onclick="runLearningTool('grammar')"><div class="tool-icon">📝</div><strong>Arabic Grammar</strong><small>Sarf, Nahw and sentence analysis.</small></button></div>
+<div class="tool"><button onclick="speakInput()"><div class="tool-icon">🔊</div><strong>Pronunciation</strong><small>Listen to the entered text.</small></button></div>
+<div class="tool"><button onclick="showHistory()"><div class="tool-icon">📚</div><strong>Translation History</strong><small>Access previous translations.</small></button></div>
+<div class="tool"><button onclick="showSaved()"><div class="tool-icon">⭐</div><strong>Saved Words</strong><small>View your saved translations.</small></button></div>
+</div></section>
+<section class="section panel" id="learningPanel" hidden><h3 id="learningTitle">Learning Tool</h3><p id="learningOutput"></p><div class="action-row"><button class="small-btn" onclick="closePanel('learningPanel')">Close</button></div></section>
+<section class="section panel" id="historyPanel" hidden><h3>📚 Translation History</h3><div id="historyList"></div><div class="action-row"><button class="small-btn" onclick="clearHistory()">Clear History</button><button class="small-btn" onclick="closePanel('historyPanel')">Close</button></div></section>
+<section class="section panel" id="savedPanel" hidden><h3>⭐ Saved Words</h3><div id="savedList"></div><div class="action-row"><button class="small-btn" onclick="closePanel('savedPanel')">Close</button></div></section>
+<footer><strong>HASAN TRANSLATOR AI</strong><p>Four Languages. One World.</p><p>© 2026 All Rights Reserved</p></footer>
 </div>
-
 <script>
-
-// API CONNECTION
-const API_URL =
-  "https://hasan-translator-api.hasantranslatorai.workers.dev";
-
-const input = document.getElementById("inputText");
-const results = document.getElementById("results");
-const statusBox = document.getElementById("status");
-const translateButton =
-  document.getElementById("translateButton");
-
-// CHARACTER COUNTER
-input.addEventListener("input", function() {
-  document.getElementById("counter").textContent =
-    input.value.length + " / 5000";
-});
-
-// STATUS MESSAGE
-function showStatus(message, type) {
-  statusBox.textContent = message;
-  statusBox.className = "status " + type;
+const API_URL="https://hasan-translator-api.hasantranslatorai.workers.dev";
+const input=document.getElementById("inputText"),results=document.getElementById("results"),statusBox=document.getElementById("status"),translateButton=document.getElementById("translateButton");
+const langMeta={bn:{name:"Bengali",voice:"bn-IN"},en:{name:"English",voice:"en-IN"},ur:{name:"Urdu",voice:"ur-PK"},ar:{name:"Arabic",voice:"ar-SA"}};
+let latestSource="",latestTranslations={};
+input.addEventListener("input",()=>document.getElementById("counter").textContent=input.value.length+" / 5000");
+function showStatus(message,type=""){statusBox.textContent=message;statusBox.className="status "+type}
+function clearText(){input.value="";document.getElementById("counter").textContent="0 / 5000";results.hidden=true;showStatus("");input.focus()}
+function getStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+function setStore(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){showStatus("Unable to save data in this browser.","error")}}
+async function translateText(){
+ const text=input.value.trim(),source=document.getElementById("language").value;
+ if(!text){showStatus("Please enter some text first.","error");input.focus();return}
+ translateButton.disabled=true;translateButton.textContent="Translating... Please wait";results.hidden=true;showStatus("AI is translating your text...","success");
+ try{
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,source})});
+  const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Translation service returned an error.");
+  const t=data.translations||{},fields={bn:t.bengali,en:t.english,ur:t.urdu,ar:t.arabic};
+  for(const [id,value] of Object.entries(fields)){if(typeof value!=="string"||!value.trim())throw new Error("The translation response is incomplete.");document.getElementById(id).textContent=value}
+  latestSource=text;latestTranslations=fields;results.hidden=false;
+  const history=getStore("hta_history");history.unshift({source,text,translations:fields,date:new Date().toISOString()});setStore("hta_history",history.slice(0,50));
+  showStatus("Translation completed successfully.","success");results.scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(error){console.error(error);showStatus("Translation failed: "+(error.message||"Please try again."),"error")}
+ finally{translateButton.disabled=false;translateButton.textContent="✦ Translate into Three Languages →"}
 }
-
-// CLEAR TEXT
-function clearText() {
-  input.value = "";
-
-  document.getElementById("counter").textContent =
-    "0 / 5000";
-
-  results.hidden = true;
-  showStatus("", "");
-  input.focus();
+async function copyText(id){const text=document.getElementById(id).innerText;if(!text.trim()){showStatus("No translation available to copy.","error");return}try{await navigator.clipboard.writeText(text);showStatus("Copied successfully.","success")}catch(e){const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();showStatus(ok?"Copied successfully.":"Copy failed. Please try again.",ok?"success":"error")}}
+function getSpeechLanguage(id){return langMeta[id]?.voice||"en-US"}
+function speakString(text,lang){
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){showStatus("Text-to-speech is not supported by this browser. Try Google Chrome.","error");return}
+ if(!text.trim()){showStatus("There is no text available to pronounce.","error");return}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);utterance.lang=lang;utterance.rate=0.85;
+ const voices=window.speechSynthesis.getVoices();const base=lang.toLowerCase().split("-")[0];
+ const voice=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(base+"-"));
+ if(voice)utterance.voice=voice;
+ utterance.onstart=()=>showStatus("Playing pronunciation...","success");
+ utterance.onend=()=>showStatus("Pronunciation finished.","success");
+ utterance.onerror=()=>showStatus("Pronunciation is unavailable for this language on your device. Install a matching Text-to-Speech voice in Android settings.","error");
+ window.speechSynthesis.speak(utterance);
 }
-
-// TRANSLATE
-async function translateText() {
-
-  const text = input.value.trim();
-
-  const source =
-    document.getElementById("language").value;
-
-  if (!text) {
-    showStatus("Please enter some text first!", "error");
-    input.focus();
-    return;
-  }
-
-  if (text.length > 5000) {
-    showStatus("Maximum 5000 characters allowed.", "error");
-    return;
-  }
-
-  translateButton.disabled = true;
-  translateButton.textContent = "Translating... Please wait";
-
-  results.hidden = true;
-
-  showStatus("✦ AI is translating your text...", "success");
-
-  try {
-
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        text: text,
-        source: source
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      throw new Error(
-        data.error || "Translation failed."
-      );
-    }
-
-    const translations = data.translations;
-
-    const fields = {
-      bn: translations.bengali,
-      en: translations.english,
-      ur: translations.urdu,
-      ar: translations.arabic
-    };
-
-    for (const [id, value] of Object.entries(fields)) {
-
-      if (typeof value !== "string" || !value.trim()) {
-        throw new Error("Incomplete translation received.");
-      }
-
-      document.getElementById(id).textContent = value;
-    }
-
-    results.hidden = false;
-
-    showStatus("✓ Translation completed successfully!", "success");
-
-    results.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-
-  } catch (error) {
-
-    console.error("Translation error:", error);
-
-    showStatus(
-      "অনুবাদ করা যায়নি: " + error.message,
-      "error"
-    );
-
-  } finally {
-
-    translateButton.disabled = false;
-
-    translateButton.textContent =
-      "✦ Translate into Three Languages →";
-  }
+function speakText(id){speakString(document.getElementById(id).innerText,getSpeechLanguage(id))}
+function speakInput(){const source=document.getElementById("language").value;const map={Bengali:"bn-IN",English:"en-IN",Urdu:"ur-PK",Arabic:"ar-SA"};speakString(input.value.trim(),map[source]||"en-US")}
+function saveTranslation(id){
+ const text=document.getElementById(id).innerText.trim();if(!text){showStatus("No translation available to save.","error");return}
+ const saved=getStore("hta_saved");if(saved.some(x=>x.text===text&&x.lang===id)){showStatus("This translation is already saved.","success");return}
+ saved.unshift({text,lang:id,source:latestSource,date:new Date().toISOString()});setStore("hta_saved",saved);showStatus("Translation saved successfully.","success")
 }
-
-// COPY TRANSLATION
-async function copyText(id) {
-
-  const text =
-    document.getElementById(id).innerText;
-
-  if (!text.trim()) {
-    showStatus("No translation available!", "error");
-    return;
-  }
-
-  try {
-
-    await navigator.clipboard.writeText(text);
-
-    showStatus("✓ Copied successfully!", "success");
-
-  } catch (error) {
-
-    const area = document.createElement("textarea");
-
-    area.value = text;
-
-    document.body.appendChild(area);
-
-    area.select();
-
-    const copied = document.execCommand("copy");
-
-    area.remove();
-
-    showStatus(
-      copied ? "✓ Copied successfully!" : "Copy failed.",
-      copied ? "success" : "error"
-    );
-  }
+function showHistory(){
+ const list=document.getElementById("historyList"),items=getStore("hta_history");list.innerHTML="";
+ if(!items.length){list.innerHTML='<p class="empty">No translation history yet.</p>'}
+ items.forEach((item,i)=>{const div=document.createElement("div");div.className="list-item";const title=document.createElement("strong");title.textContent=new Date(item.date).toLocaleString();const p=document.createElement("p");p.textContent="Source: "+item.text;const b=document.createElement("button");b.className="small-btn";b.textContent="View translations";b.onclick=()=>{for(const id of ["bn","en","ur","ar"])document.getElementById(id).textContent=item.translations[id]||"";latestSource=item.text;latestTranslations=item.translations;results.hidden=false;results.scrollIntoView({behavior:"smooth"});};div.append(title,p,b);list.appendChild(div)});
+ document.getElementById("historyPanel").hidden=false;document.getElementById("savedPanel").hidden=true;document.getElementById("learningPanel").hidden=true
 }
-
+function showSaved(){
+ const list=document.getElementById("savedList"),items=getStore("hta_saved");list.innerHTML="";
+ if(!items.length)list.innerHTML='<p class="empty">No saved translations yet.</p>';
+ items.forEach((item,i)=>{const div=document.createElement("div");div.className="list-item";const p=document.createElement("p");p.textContent=langMeta[item.lang]?.name+": "+item.text;const row=document.createElement("div");row.className="action-row";const listen=document.createElement("button");listen.className="small-btn";listen.textContent="Listen";listen.onclick=()=>speakString(item.text,getSpeechLanguage(item.lang));const del=document.createElement("button");del.className="small-btn";del.textContent="Remove";del.onclick=()=>{const a=getStore("hta_saved");a.splice(i,1);setStore("hta_saved",a);showSaved()};row.append(listen,del);div.append(p,row);list.appendChild(div)});
+ document.getElementById("savedPanel").hidden=false;document.getElementById("historyPanel").hidden=true;document.getElementById("learningPanel").hidden=true
+}
+function clearHistory(){if(confirm("Clear all translation history?")){setStore("hta_history",[]);showHistory()}}
+function closePanel(id){document.getElementById(id).hidden=true}
+async function runLearningTool(kind){
+ const text=input.value.trim();if(!text){showStatus("Please enter text first, then select a learning tool.","error");input.focus();return}
+ const title={word:"Word by Word Meaning",harakat:"Arabic Harakat",grammar:"Arabic Grammar"}[kind];
+ document.getElementById("learningTitle").textContent=title;document.getElementById("learningOutput").textContent="Processing...";document.getElementById("learningPanel").hidden=false;
+ document.getElementById("historyPanel").hidden=true;document.getElementById("savedPanel").hidden=true;
+ try{
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,source:document.getElementById("language").value,feature:kind})});
+  const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"This learning tool is not enabled by the API yet.");
+  const output=data.result||data.output||data.analysis||data.text;
+  if(typeof output!=="string"||!output.trim())throw new Error("The API did not return a learning result.");
+  document.getElementById("learningOutput").textContent=output;
+ }catch(error){document.getElementById("learningOutput").textContent="This feature needs backend support. "+(error.message||"Please update the Cloudflare Worker API.");}
+}
+if("speechSynthesis" in window){window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices()}
 </script>
-
-</body>
-</html>
+</body></html>
