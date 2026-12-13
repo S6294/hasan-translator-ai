@@ -48,6 +48,23 @@ footer{text-align:center;padding:32px 10px 15px;color:var(--muted);font-size:11p
 <div id="result-ur" class="result"><div class="result-header"><h4>اردو · URDU</h4><button class="copy-btn" onclick="copyText('ur')">Copy</button></div><p id="ur" dir="rtl"></p><div class="action-row"><button class="small-btn" onclick="speakText('ur')">🔊 Listen</button><button class="small-btn" onclick="saveTranslation('ur')">⭐ Save</button></div></div>
 <div id="result-ar" class="result"><div class="result-header"><h4>العربية · ARABIC</h4><button class="copy-btn" onclick="copyText('ar')">Copy</button></div><p id="ar" dir="rtl"></p><div class="action-row"><button class="small-btn" onclick="speakText('ar')">🔊 Listen</button><button class="small-btn" onclick="saveTranslation('ar')">⭐ Save</button></div></div>
 </div></section>
+
+<section class="section translator" id="arabicStudySection">
+  <div class="translator-heading"><h3>📚 Arabic Study Mode</h3><span class="ai-tag">ARABIC TEACHER</span></div>
+  <label for="studyQuestion">ASK YOUR ARABIC QUESTION</label>
+  <textarea id="studyQuestion" maxlength="5000" placeholder="Ask about a difficult Arabic word, verb, Sarf, Nahw, I'rab, or grammar..."></textarea>
+  <label for="answerLanguage">ANSWER LANGUAGE</label>
+  <select id="answerLanguage">
+    <option value="Bengali">বাংলা (Bengali)</option>
+    <option value="Urdu">اردو (Urdu)</option>
+    <option value="English">English</option>
+    <option value="Arabic">العربية</option>
+  </select>
+  <button class="primary-btn" id="askArabicButton" onclick="askArabicAI()">Ask Arabic AI →</button>
+  <p class="hint">Ask about vocabulary, difficult words, verb forms, Sarf, Nahw and sentence parsing.</p>
+  <div class="panel" id="arabicAnswerPanel" hidden><h3>Arabic Study Answer</h3><p id="arabicAnswer"></p></div>
+</section>
+
 <section class="section"><h3 class="section-title">Language Learning Tools</h3><p class="section-subtitle">Learn more than just translation.</p><div class="tools">
 <div class="tool"><button onclick="runLearningTool('word')"><div class="tool-icon">📖</div><strong>Word by Word Meaning</strong><small>Understand every word separately.</small></button></div>
 <div class="tool"><button onclick="runLearningTool('harakat')"><div class="tool-icon">🔤</div><strong>Arabic Harakat</strong><small>Add Arabic vowel marks and tashkeel.</small></button></div>
@@ -135,6 +152,26 @@ async function runLearningTool(kind){
   document.getElementById("learningOutput").textContent=output;
  }catch(error){document.getElementById("learningOutput").textContent="This feature needs backend support. "+(error.message||"Please update the Cloudflare Worker API.");}
 }
+
+async function askArabicAI(){
+ const question=document.getElementById("studyQuestion").value.trim();
+ const answerLanguage=document.getElementById("answerLanguage").value;
+ const button=document.getElementById("askArabicButton");
+ const panel=document.getElementById("arabicAnswerPanel");
+ const answer=document.getElementById("arabicAnswer");
+ if(!question){showStatus("Please enter an Arabic question first.","error");return}
+ button.disabled=true;button.textContent="Thinking... Please wait";panel.hidden=false;answer.textContent="Preparing your Arabic study answer...";
+ try{
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({feature:"arabic_study",text:question,source:document.getElementById("language").value,answerLanguage})});
+  const data=await response.json();
+  if(!response.ok||!data.success)throw new Error(data.error||"Arabic Study Mode request failed.");
+  const result=data.result||data.answer||data.output;
+  if(typeof result!=="string"||!result.trim())throw new Error("The AI returned an empty answer.");
+  answer.textContent=result;showStatus("Arabic study answer completed.","success");
+ }catch(error){answer.textContent="Unable to answer right now. "+(error.message||"Please try again.");showStatus("Arabic Study Mode failed. Check your connection and Worker setup.","error")}
+ finally{button.disabled=false;button.textContent="Ask Arabic AI →"}
+}
+
 if("speechSynthesis" in window){window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices()}
 </script>
 </body></html>
